@@ -11,40 +11,38 @@ use Filament\Pages\Page;
 use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\VerticalAlignment;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\ValidationException;
 use Spatie\Activitylog\Models\Activity;
-use Illuminate\Support\Facades\URL;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         /*
         |--------------------------------------------------------------------------
         | Super Admin Authorization
         |--------------------------------------------------------------------------
-        | Jika user punya role super_admin, maka user otomatis bisa mengakses
-        | semua resource, page, action, dan policy di Filament.
+        */
+        Gate::before(function (User $user, string $ability) {
+            return $user->hasRole('super_admin') ? true : null;
+        });
+
+        /*
+        |--------------------------------------------------------------------------
+        | Production URL Configuration
+        |--------------------------------------------------------------------------
         */
         if ($this->app->environment('production')) {
             URL::forceRootUrl(config('app.url'));
             URL::forceScheme('https');
         }
-
-            return null;
-        });
 
         /*
         |--------------------------------------------------------------------------

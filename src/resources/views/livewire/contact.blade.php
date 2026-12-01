@@ -419,8 +419,8 @@
                                 Kunjungi showroom kami untuk melihat langsung koleksi kendaraan premium.
                             </p>
                             <span class="dc-strong-text">
-                                Jl. Dream Culture No. 88<br>
-                                Medan, Sumatera Utara<br>
+                                Jl. Kemang I No. 2<br>
+                                kec. Mampang, kota Jakarta Selatan<br>
                                 Indonesia
                             </span>
                         </div>

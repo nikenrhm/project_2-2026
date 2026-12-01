@@ -4,6 +4,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Spatie\Permission\Middleware\RoleMiddleware;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -13,17 +14,16 @@ return Application::configure(basePath: dirname(__DIR__))
         api: __DIR__ . '/../routes/api.php',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        /*
-        |--------------------------------------------------------------------------
-        | Trusted Proxies
-        |--------------------------------------------------------------------------
-        |
-        | HTTPS publik dihentikan di Cloudflare / Nginx Proxy Manager,
-        | sedangkan Laravel menerima request melalui HTTP internal Docker.
-        | Konfigurasi ini membuat Laravel mempercayai X-Forwarded-Proto.
-        |
-        */
 
+        // Sanctum SPA Authentication
+        $middleware->statefulApi();
+
+        // Role Middleware
+        $middleware->alias([
+            'role' => RoleMiddleware::class,
+        ]);
+
+        // Trusted Proxies
         $middleware->trustProxies(
             at: '*',
             headers:
@@ -33,6 +33,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 Request::HEADER_X_FORWARDED_PROTO |
                 Request::HEADER_X_FORWARDED_AWS_ELB,
         );
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

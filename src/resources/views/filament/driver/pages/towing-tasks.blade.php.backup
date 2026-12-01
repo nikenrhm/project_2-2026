@@ -1,0 +1,221 @@
+
+<x-filament-panels::page>
+
+    <div class="space-y-6">
+
+        {{-- HEADER --}}
+        <div>
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                Penugasan Saya
+            </h2>
+
+            <p class="mt-1 text-sm text-gray-500">
+                Kelola pekerjaan towing yang diberikan oleh Admin.
+            </p>
+        </div>
+
+        {{-- DAFTAR TUGAS --}}
+        @forelse ($tasks as $task)
+
+            <div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-sm overflow-hidden">
+
+                {{-- CUSTOMER HEADER --}}
+                <div class="p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+                    <div>
+                        <p class="text-xs font-semibold tracking-wider text-gray-500">
+                            CUSTOMER
+                        </p>
+
+                        <h3 class="text-xl font-bold mt-1 text-gray-900 dark:text-white">
+                            {{ $task->customer_name }}
+                        </h3>
+
+                        <p class="text-sm text-gray-500 mt-1">
+                            {{ $task->phone }}
+                        </p>
+                    </div>
+
+                    <div>
+                        @php
+                            $statusColors = [
+                                'assigned' => 'info',
+                                'on_the_way' => 'warning',
+                                'arrived' => 'success',
+                            ];
+                        @endphp
+
+                        <x-filament::badge
+                            :color="$statusColors[$task->status] ?? 'gray'"
+                            size="lg"
+                        >
+                            {{ strtoupper(str_replace('_', ' ', $task->status)) }}
+                        </x-filament::badge>
+                    </div>
+
+                </div>
+
+                <div class="border-t border-gray-200 dark:border-gray-700"></div>
+
+                {{-- DETAIL TUGAS --}}
+                <div class="p-6">
+
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-5">
+                        Detail Penugasan
+                    </h4>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase">
+                                Lokasi Penjemputan
+                            </p>
+
+                            <p class="font-semibold mt-1">
+                                {{ $task->location }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase">
+                                Tujuan
+                            </p>
+
+                            <p class="font-semibold mt-1">
+                                {{ $task->destination ?? '-' }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase">
+                                Kendaraan Customer
+                            </p>
+
+                            <p class="font-semibold mt-1">
+                                {{ $task->car?->name ?? '-' }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase">
+                                Layanan Towing
+                            </p>
+
+                            <p class="font-semibold mt-1">
+                                {{ $task->towingService?->name ?? '-' }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase">
+                                Biaya Layanan
+                            </p>
+
+                            <p class="font-semibold mt-1">
+                                Rp {{ number_format((float) $task->price, 0, ',', '.') }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase">
+                                ID Penugasan
+                            </p>
+
+                            <p class="font-semibold mt-1">
+                                #{{ $task->id }}
+                            </p>
+                        </div>
+
+                    </div>
+
+                    {{-- KETERANGAN --}}
+                    @if ($task->description)
+
+                        <div class="mt-6 rounded-lg bg-gray-50 dark:bg-gray-800 p-4">
+
+                            <p class="text-xs font-semibold text-gray-500 uppercase">
+                                Keterangan Customer
+                            </p>
+
+                            <p class="mt-2 text-sm">
+                                {{ $task->description }}
+                            </p>
+
+                        </div>
+
+                    @endif
+
+                </div>
+
+                {{-- TOMBOL OPERASIONAL --}}
+                <div class="border-t border-gray-200 dark:border-gray-700 p-6">
+
+                    @if ($task->status === 'assigned')
+
+                        <x-filament::button
+                            color="primary"
+                            icon="heroicon-o-play"
+                            wire:click="updateStatus({{ $task->id }}, 'on_the_way')"
+                            wire:loading.attr="disabled"
+                            wire:target="updateStatus"
+                            class="w-full md:w-auto"
+                        >
+                            Mulai Perjalanan
+                        </x-filament::button>
+
+                    @elseif ($task->status === 'on_the_way')
+
+                        <x-filament::button
+                            color="warning"
+                            icon="heroicon-o-map-pin"
+                            wire:click="updateStatus({{ $task->id }}, 'arrived')"
+                            wire:loading.attr="disabled"
+                            wire:target="updateStatus"
+                            class="w-full md:w-auto"
+                        >
+                            Saya Sudah Tiba
+                        </x-filament::button>
+
+                    @elseif ($task->status === 'arrived')
+
+                        <x-filament::button
+                            color="success"
+                            icon="heroicon-o-check-circle"
+                            wire:click="updateStatus({{ $task->id }}, 'completed')"
+                            wire:loading.attr="disabled"
+                            wire:target="updateStatus"
+                            class="w-full md:w-auto"
+                        >
+                            Selesaikan Tugas
+                        </x-filament::button>
+
+                    @endif
+
+                </div>
+
+            </div>
+
+        @empty
+
+            {{-- KETIKA TIDAK ADA TUGAS --}}
+            <div class="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 p-12 text-center">
+
+                <div class="text-5xl mb-4">
+                    🚛
+                </div>
+
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">
+                    Tidak Ada Tugas Aktif
+                </h3>
+
+                <p class="mt-2 text-sm text-gray-500">
+                    Penugasan baru dari Admin akan muncul di halaman ini.
+                </p>
+
+            </div>
+
+        @endforelse
+
+    </div>
+
+</x-filament-panels::page>

@@ -1,0 +1,4 @@
+--2026-10-29 16:28:25--  https://update.code.visualstudio.com/commit:2c33b50b16c472efe58357d1d2a8a5414bc23fbf/server-linux-x64/stable
+Resolving update.code.visualstudio.com (update.code.visualstudio.com)... 150.171.110.97, 2603:1061:14:160::1
+Connecting to update.code.visualstudio.com (update.code.visualstudio.com)|150.171.110.97|:443... failed: Connection timed out.
+Connecting to update.code.visualstudio.com (update.code.visualstudio.com)|2603:1061:14:160::1|:443... failed: Network is unreachable.

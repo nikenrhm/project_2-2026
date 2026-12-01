@@ -88,8 +88,8 @@
                     <div class="space-y-3 text-sm text-[#4b5563]">
                         <p>
                             <span class="font-semibold text-[#242932]">WhatsApp:</span>
-                            <a href="https://wa.me/6281234567890" class="hover:text-[#c58b16] transition">
-                                0812-3456-7890
+                            <a href="https://wa.me/6289612733775" class="hover:text-[#c58b16] transition">
+                                0896-1273-3775
                             </a>
                         </p>
 

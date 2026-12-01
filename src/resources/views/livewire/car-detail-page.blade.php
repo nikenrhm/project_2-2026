@@ -472,4 +472,10 @@
             </div>
         </section>
     </main>
+    <a 
+href="{{ route('car.compare', ['add' => $car->id]) }}"
+class="inline-flex items-center gap-2 px-6 py-3 bg-[#c58b16] text-white rounded-lg font-semibold hover:bg-[#a8710d] transition"
+>
+
+</a>
 </div>
